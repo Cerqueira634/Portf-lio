@@ -1,0 +1,370 @@
+<!-- Chosen Palette: Institutional Excellence (Deep Navy #0f172a, Corporate Blue #2563eb, Clean White #ffffff, Slate Gray #64748b) -->
+<!-- Application Structure Plan: 
+    1. ARQUITETURA DE INFORMAÇÃO: Correção de labels estáticos para sub-legendas dinâmicas em cada caso.
+    2. COPYWRITING: Ajuste dos termos de suporte para Shoppeças (Liderança) e Máxima (Precisão).
+    3. UI/UX: Implementação de IDs para manipulação via JavaScript dos sub-textos das métricas. -->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedson Cerqueira | Excelência e Rigor Analítico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f172a;
+            --corporate-blue: #2563eb;
+        }
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; background-color: #f8fafc; }
+        .chart-container { position: relative; width: 100%; height: 320px; max-height: 380px; margin: auto; }
+        .text-corporate { color: var(--navy); }
+        .section-reveal { opacity: 0; transform: translateY(20px); transition: all 0.7s ease-out; }
+        .section-reveal.active { opacity: 1; transform: translateY(0); }
+        .tab-active { color: var(--corporate-blue); border-bottom: 2px solid var(--corporate-blue); font-weight: 700; }
+        .academic-badge { background: #eff6ff; color: #1e40af; border: 1px solid #dbeafe; }
+        .contact-link { transition: all 0.3s ease; }
+        .contact-link:hover { transform: translateY(-2px); color: var(--corporate-blue); }
+    </style>
+</head>
+<body class="antialiased text-slate-800">
+
+    <!-- 1️⃣ NAVEGAÇÃO INSTITUCIONAL -->
+    <nav class="fixed top-0 w-full z-50 bg-white/95 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-slate-900 text-white w-9 h-9 flex items-center justify-center rounded font-bold">WC</div>
+                <span class="font-bold tracking-tight text-slate-900 uppercase text-sm">Wedson Cerqueira</span>
+            </div>
+            <div class="hidden lg:flex space-x-8 text-xs font-bold uppercase tracking-widest text-slate-500">
+                <a href="#perfil" class="hover:text-blue-600 transition">Perfil</a>
+                <a href="#trajetoria" class="hover:text-blue-600 transition">Trajetória</a>
+                <a href="#competencias" class="hover:text-blue-600 transition">Competências</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="mailto:wedsoncerqueira0@gmail.com" class="text-xs font-bold text-blue-600 border-b-2 border-blue-600 pb-1 hover:text-blue-800 transition">
+                    CONTATO DIRETO
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2️⃣ HERO SECTION -->
+    <header id="perfil" class="pt-48 pb-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8 section-reveal active">
+                <div class="academic-badge inline-block px-4 py-1.5 rounded text-[10px] font-extrabold uppercase tracking-[0.2em]">
+                    Administração & Gestão de Processos
+                </div>
+                <h1 class="text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
+                    Excelência em Processos <br>e <span class="text-blue-600">Rigor Analítico.</span>
+                </h1>
+                <p class="text-lg text-slate-600 leading-relaxed max-w-lg">
+                    Estudante de Administração com histórico em desenvolvimento de fluxos de trabalho, liderança de rotinas operacionais e análise de dados para eficiência de processos.
+                </p>
+                <div class="flex items-center space-x-6">
+                    <a href="#trajetoria" class="bg-slate-900 text-white px-8 py-4 rounded font-bold text-sm uppercase tracking-wider hover:bg-slate-800 transition">
+                        Ver Trajetória Técnica
+                    </a>
+                    <span class="text-slate-400 text-xs font-medium">Foco: Mercado Financeiro</span>
+                </div>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 shadow-sm section-reveal active" style="transition-delay: 200ms;">
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-6">Mapeamento de Habilidades (Atuação & Gestão)</p>
+                <div class="chart-container">
+                    <canvas id="radarSkills"></canvas>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3️⃣ RESUMO ACADÊMICO -->
+    <section class="py-24 bg-slate-50 border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <div class="lg:col-span-2 space-y-6 section-reveal">
+                    <h2 class="text-2xl font-bold text-slate-900">Protagonismo e Disciplina</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Iniciei minha formação técnica na ETEC e hoje aprofundo minha visão estratégica em Administração no SENAC. Minha trajetória é marcada pela <strong>capacidade de assumir a responsabilidade sobre processos</strong>, desde o apoio rigoroso em conformidade na TV Cultura até o desenvolvimento completo de rotinas operacionais inteligentes na iniciativa privada.
+                    </p>
+                    <div class="flex space-x-4">
+                        <div class="px-4 py-2 bg-white rounded border border-slate-200 text-xs font-bold text-slate-700">Técnico Adm (ETEC)</div>
+                        <div class="px-4 py-2 bg-white rounded border border-slate-200 text-xs font-bold text-slate-700">Bacharelado (SENAC)</div>
+                    </div>
+                </div>
+                <div class="bg-blue-600 text-white p-8 rounded-xl section-reveal" style="transition-delay: 150ms;">
+                    <h3 class="font-bold text-lg mb-4">Objetivo Profissional</h3>
+                    <p class="text-sm text-blue-50 leading-relaxed opacity-90">
+                        Busco minha <strong>primeira oportunidade de crescimento no mercado financeiro</strong>. Meu objetivo é aplicar minha experiência em estruturação de processos e agilidade em sistemas para evoluir em áreas de Operações, BI ou Compliance.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4️⃣ TRAJETÓRIA TÉCNICA (CASES) -->
+    <section id="trajetoria" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16 section-reveal">
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Experiência e Resultados</h2>
+                <p class="text-slate-500">Evidências de protagonismo operacional e suporte técnico em diferentes cenários.</p>
+            </div>
+
+            <!-- Tab System -->
+            <div class="flex space-x-12 border-b border-slate-100 mb-12 overflow-x-auto section-reveal">
+                <button onclick="switchCase(0)" id="t-0" class="tab-active pb-4 text-xs font-bold uppercase tracking-widest transition">Compliance (TV Cultura)</button>
+                <button onclick="switchCase(1)" id="t-1" class="pb-4 text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-slate-900 transition">Gestão Operacional (Shoppeças)</button>
+                <button onclick="switchCase(2)" id="t-2" class="pb-4 text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-slate-900 transition">Apoio Fiscal (Máxima)</button>
+            </div>
+
+            <div id="case-display" class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center section-reveal">
+                <div class="space-y-8">
+                    <div>
+                        <h3 id="c-title" class="text-2xl font-bold text-slate-900">Suporte à Validação Documental</h3>
+                        <p id="c-subtitle" class="text-blue-600 font-bold text-xs uppercase mt-1">Fundação Padre Anchieta</p>
+                    </div>
+                    <p id="c-desc" class="text-slate-600 leading-relaxed">
+                        Apoio operacional na conferência e validação de documentos para contratação de fornecedores e credenciados, atuando com base nas diretrizes da Lei 14.133/21 para garantir a organização dos processos.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-slate-50 rounded border border-slate-100">
+                            <p id="c-stat-label-1" class="text-[10px] font-bold text-slate-400 uppercase mb-1">Foco</p>
+                            <p id="c-stat-1" class="text-lg font-bold text-slate-900">Rigor</p>
+                            <p id="c-sub-1" class="text-[10px] text-slate-500">Na Conferência</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded border border-slate-100">
+                            <p id="c-stat-label-2" class="text-[10px] font-bold text-slate-400 uppercase mb-1">Volume</p>
+                            <p id="c-stat-2" class="text-lg font-bold text-slate-900">99+</p>
+                            <p id="c-sub-2" class="text-[10px] text-slate-500">Validações/Semana</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-8 bg-slate-50 rounded-2xl border border-slate-100">
+                    <p id="chart-label" class="text-[10px] font-bold text-slate-400 uppercase text-center mb-6 tracking-widest">Métricas de Performance</p>
+                    <div class="chart-container">
+                        <canvas id="caseChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5️⃣ COMPETÊNCIAS TÉCNICAS -->
+    <section id="competencias" class="py-24 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 section-reveal">
+                <h2 class="text-3xl font-bold mb-4">Domínio e Aplicação</h2>
+                <p class="text-slate-400">Ferramentas utilizadas para estruturação de processos e controle de dados.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 section-reveal">
+                <div class="p-6 bg-slate-800 rounded-xl border border-slate-700">
+                    <p class="text-blue-400 text-xl mb-4">💻</p>
+                    <h4 class="font-bold mb-2">TOTVS (Compras)</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Experiência no módulo de compras para lançamento de processos e suporte a contratos.</p>
+                </div>
+                <div class="p-6 bg-slate-800 rounded-xl border border-slate-700">
+                    <p class="text-blue-400 text-xl mb-4">📊</p>
+                    <h4 class="font-bold mb-2">BI & Excel</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Desenvolvimento de dashboards e planilhas para inteligência operacional e controle.</p>
+                </div>
+                <div class="p-6 bg-slate-800 rounded-xl border border-slate-700">
+                    <p class="text-blue-400 text-xl mb-4">⚙️</p>
+                    <h4 class="font-bold mb-2">Gestão Operacional</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Capacidade de estruturar fluxos de trabalho e reduzir erros em rotinas críticas.</p>
+                </div>
+                <div class="p-6 bg-slate-800 rounded-xl border border-slate-700">
+                    <p class="text-blue-400 text-xl mb-4">⚖️</p>
+                    <h4 class="font-bold mb-2">Noções de Compliance</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">Familiaridade com validações via CADIN, e-Sanções e conformidade documental.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6️⃣ CONTATO PROFISSIONAL -->
+    <section class="py-32 bg-white border-t border-slate-100">
+        <div class="max-w-3xl mx-auto px-6 text-center section-reveal">
+            <h2 class="text-4xl font-extrabold text-slate-900 mb-8">Vamos crescer juntos?</h2>
+            <p class="text-lg text-slate-600 mb-12 leading-relaxed">
+                Estou pronto para aplicar minha capacidade de execução e liderança operacional em um novo desafio no mercado financeiro.
+            </p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center space-y-6 md:space-y-0 md:space-x-12 mb-16">
+                <a href="mailto:wedsoncerqueira0@gmail.com" class="text-left contact-link block group">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">E-mail</p>
+                    <p class="font-bold text-slate-900 border-b border-transparent group-hover:border-blue-600 transition">wedsoncerqueira0@gmail.com</p>
+                </a>
+                
+                <a href="https://www.linkedin.com/in/wedson-cerqueira-728641214/" target="_blank" rel="noopener noreferrer" class="text-left contact-link block group">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">LinkedIn</p>
+                    <div class="flex items-center space-x-1">
+                        <p class="font-bold text-slate-900 border-b border-transparent group-hover:border-blue-600 transition">@wedsoncerqueira</p>
+                    </div>
+                </a>
+            </div>
+
+            <p class="text-slate-400 text-xs font-medium">© 2025 Wedson Cerqueira. São Paulo, Brasil.</p>
+        </div>
+    </section>
+
+    <script>
+        const caseData = [
+            {
+                title: "Suporte à Validação Documental",
+                subtitle: "TV Cultura (Fundação Padre Anchieta)",
+                desc: "Apoio operacional na conferência de documentos para contratação sob orientação das diretrizes da Lei 14.133/21, garantindo a organização de processos licitatórios.",
+                statLabel1: "Foco",
+                stat1: "Rigor",
+                sub1: "Na Conferência",
+                statLabel2: "Volume",
+                stat2: "99+",
+                sub2: "Validações/Semana",
+                chartType: 'bar',
+                chartData: {
+                    labels: ['Conferência', 'ERP TOTVS', 'Organização', 'Apoio Adm'],
+                    datasets: [{
+                        label: 'Foco da Atuação (%)',
+                        data: [90, 75, 85, 80],
+                        backgroundColor: '#0f172a',
+                        borderRadius: 4
+                    }]
+                }
+            },
+            {
+                title: "Desenvolvimento & Gestão Operacional",
+                subtitle: "Shoppeças Comércio e Serviços",
+                desc: "Responsável direto pela estruturação e desenvolvimento da rotina operacional. Implementação de inteligência de dados para otimização do fluxo de estoque e redução drástica de erros de identificação.",
+                statLabel1: "Liderança",
+                stat1: "Iniciativa",
+                sub1: "Em Projetos",
+                statLabel2: "Performance",
+                stat2: "Autonomia",
+                sub2: "Gestão de Fluxos",
+                chartType: 'doughnut',
+                chartData: {
+                    labels: ['Estruturação de Processos', 'Inteligência Operacional', 'Gestão de Fluxos'],
+                    datasets: [{
+                        data: [50, 30, 20],
+                        backgroundColor: ['#2563eb', '#64748b', '#cbd5e1'],
+                        borderWidth: 0
+                    }]
+                }
+            },
+            {
+                title: "Suporte Fiscal & Prazos",
+                subtitle: "Máxima Contabilidade",
+                desc: "Auxílio operacional no monitoramento de prazos e apoio no lançamento de dados fiscais (PGDAS) para suporte à gestão de uma carteira com 300 clientes.",
+                statLabel1: "Foco",
+                stat1: "Precisão",
+                sub1: "Conformidade Fiscal",
+                statLabel2: "Escopo",
+                stat2: "300 Cli",
+                sub2: "Carteira Ativa",
+                chartType: 'line',
+                chartData: {
+                    labels: ['Set', 'Out', 'Nov', 'Dez'],
+                    datasets: [{
+                        label: 'Acompanhamento de Prazos',
+                        data: [100, 100, 100, 100],
+                        borderColor: '#2563eb',
+                        tension: 0.3,
+                        pointBackgroundColor: '#2563eb'
+                    }]
+                }
+            }
+        ];
+
+        let activeChart = null;
+
+        window.onload = function() {
+            renderRadar();
+            switchCase(0);
+            initIntersectionObserver();
+        };
+
+        function renderRadar() {
+            const ctx = document.getElementById('radarSkills').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Gestão de Processos', 'Análise de BI', 'TOTVS (Compras)', 'Iniciativa/Ownership', 'Excel', 'Processos Adm.'],
+                    datasets: [{
+                        label: 'Perfil Profissional',
+                        data: [95, 85, 75, 98, 90, 92],
+                        backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                        borderColor: '#2563eb',
+                        pointBackgroundColor: '#2563eb',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: { 
+                            angleLines: { color: '#f1f5f9' }, 
+                            grid: { color: '#f1f5f9' }, 
+                            ticks: { display: false }, 
+                            pointLabels: { font: { weight: 'bold', size: 9 } } 
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function switchCase(idx) {
+            const data = caseData[idx];
+            document.getElementById('c-title').innerText = data.title;
+            document.getElementById('c-subtitle').innerText = data.subtitle;
+            document.getElementById('c-desc').innerText = data.desc;
+            
+            // Atualização dos rótulos principais (Foco/Volume/Liderança etc)
+            document.getElementById('c-stat-label-1').innerText = data.statLabel1;
+            document.getElementById('c-stat-label-2').innerText = data.statLabel2;
+
+            // Atualização dos valores das métricas (Rigor/Autonomia/300 Cli etc)
+            document.getElementById('c-stat-1').innerText = data.stat1;
+            document.getElementById('c-stat-2').innerText = data.stat2;
+
+            // Atualização das sub-legendas (Aqui corrigimos o erro de repetição)
+            document.getElementById('c-sub-1').innerText = data.sub1;
+            document.getElementById('c-sub-2').innerText = data.sub2;
+
+            for(let i=0; i<3; i++) {
+                const btn = document.getElementById(`t-${i}`);
+                if(i === idx) btn.className = "tab-active pb-4 text-xs font-bold uppercase tracking-widest transition";
+                else btn.className = "pb-4 text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-slate-900 transition";
+            }
+
+            const ctx = document.getElementById('caseChart').getContext('2d');
+            if(activeChart) activeChart.destroy();
+            activeChart = new Chart(ctx, {
+                type: data.chartType,
+                data: data.chartData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 9 } } } },
+                    scales: data.chartType !== 'doughnut' ? {
+                        y: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { font: { size: 9 } } },
+                        x: { grid: { display: false }, ticks: { font: { size: 9 } } }
+                    } : {}
+                }
+            });
+        }
+
+        function initIntersectionObserver() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.section-reveal').forEach(el => observer.observe(el));
+        }
+    </script>
+</body>
+</html>
